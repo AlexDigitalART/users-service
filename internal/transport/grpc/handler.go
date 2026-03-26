@@ -34,16 +34,18 @@ func (h *Handler) CreateUser(ctx context.Context, req *userpb.CreateUserRequest)
 	}, nil
 }
 
-func (h *Handler) GetUser(ctx context.Context, req *userpb.User) (*userpb.User, error) {
+func (h *Handler) GetUser(ctx context.Context, req *userpb.GetUserRequest) (*userpb.GetUserResponse, error) {
 
 	foundUser, err := h.svc.GetUserByID(req.GetId())
 	if err != nil {
 		return nil, err
 	}
 
-	return &userpb.User{
-		Id:    foundUser.ID,
-		Email: foundUser.Email,
+	return &userpb.GetUserResponse{
+		User: &userpb.User{
+			Id:    foundUser.ID,
+			Email: foundUser.Email,
+		},
 	}, nil
 }
 
